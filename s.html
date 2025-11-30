@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STERLA</title>
+
+<style>
+/* ====== GLOBAL THEME ====== */
+*{margin:0;padding:0;box-sizing:border-box;font-family: "Poppins", sans-serif;}
+body{background:linear-gradient(135deg,#d9e6ff,#ffffff);overflow-x:hidden;}
+
+/* ====== LOGIN PAGE ====== */
+#loginPage{width:100vw;height:100vh;display:flex;justify-content:center;align-items:center;padding:30px;}
+.login-container{width:80%;height:80%;background:rgba(255,255,255,0.4);backdrop-filter:blur(15px);border-radius:25px;display:flex;box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+.login-left{flex:1;background:#e8f0ff;border-radius:25px 0 0 25px;padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;}
+.doodle{position:absolute;opacity:0.15;width:140px;}
+#pencil{top:20px; left:30px; transform:rotate(-15deg);}
+#book{bottom:30px; right:40px; transform:rotate(10deg);}
+#star{top:40%; left:45%;}
+.logo-title{font-size:48px;font-weight:800;color:#2b4b9b;text-shadow:0 2px 6px rgba(0,0,0,0.15);}
+.logo-sub{font-size:20px;color:#5370c9;margin-top:10px;text-align:center;}
+.login-right{flex:1;padding:50px;display:flex;flex-direction:column;justify-content:center;}
+.login-right h2{font-size:32px;font-weight:700;color:#2b4b9b;margin-bottom:20px;}
+.inputBox{margin:15px 0;}
+.inputBox input, .inputBox select{width:100%;padding:15px;border-radius:12px;border:1px solid #9bb2ff;background:rgba(255,255,255,0.6);font-size:16px;}
+#loginBtn{margin-top:20px;width:100%;padding:16px;border:none;border-radius:12px;font-size:18px;background:#2b4b9b;color:white;cursor:pointer;transition:0.3s;}
+#loginBtn:hover{background:#1d3270;}
+
+/* ====== MAIN APP LAYOUT ====== */
+#appPage{display:none;width:100%;height:100%;display:flex;}
+.glass{background:rgba(255,255,255,0.35);backdrop-filter:blur(12px);border-radius:18px;border:1px solid rgba(255,255,255,0.4);box-shadow:0 4px 20px rgba(0,0,0,0.1);}
+#sidebar{width:260px;height:100vh;background:#1346b5c4;color:white;padding:25px;position:fixed;}
+#sidebar h2{font-size:26px;margin-bottom:25px;}
+.nav-btn{width:100%;padding:12px;margin:8px 0;background:rgba(255,255,255,0.2);border:none;border-radius:12px;text-align:left;color:white;cursor:pointer;font-size:16px;transition:0.3s;}
+.nav-btn:hover{background:rgba(255,255,255,0.35);}
+#main{margin-left:280px;padding:30px;width:calc(100% - 280px);}
+.page{ display:none; }
+.active{ display:block; }
+#welcomeBox{width:90%;padding:30px;margin-top:25px;display:flex;align-items:center;justify-content:space-between;}
+#welcomeBox img{width:160px;filter: invert(25%);}
+.subject-card{padding:18px;margin:12px;background:white;border-radius:15px;display:inline-block;cursor:pointer;width:150px;text-align:center;border:2px solid #1346b5;transition:0.3s;}
+.subject-card:hover{background:#1346b5;color:white;}
+.topic-btn{padding:12px;border-radius:12px;background:#1346b5;color:white;border:none;margin:5px;cursor:pointer;}
+.output-box{margin-top:20px;padding:25px;border-radius:15px;background:white;min-height:200px;}
+.announce{background:white;padding:12px;border-radius:12px;margin:10px 0;}
+</style>
+</head>
+<body>
+
+<div id="loginPage">
+  <div class="login-container">
+    <div class="login-left">
+      <img src="https://cdn-icons-png.flaticon.com/512/2942/2942789.png" class="doodle" id="pencil">
+      <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" class="doodle" id="book">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" class="doodle" id="star">
+      <div class="logo-title">STERLA</div>
+      <div class="logo-sub">Your All‑in‑One Smart School Companion</div>
+    </div>
+
+    <div class="login-right">
+      <h2>Login</h2>
+      <div class="inputBox"><input type="text" id="username" placeholder="Enter your name" /></div>
+      <div class="inputBox">
+        <select id="role">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+        </select>
+      </div>
+      <button id="loginBtn">Enter Sterla</button>
+    </div>
+  </div>
+</div>
+
+<div id="appPage">
+  <div id="sidebar">
+    <h2>STERLA</h2>
+    <button class="nav-btn" onclick="showPage('homePage')">🏠 Home</button>
+    <button class="nav-btn" onclick="showPage('dashboard')">📢 Dashboard</button>
+    <button class="nav-btn" onclick="showPage('subjectsPage')">📘 Subjects</button>
+    <button class="nav-btn" onclick="showPage('mmPage')">🧠 Mind Map</button>
+    <button class="nav-btn" onclick="showPage('quizPage')">📝 Quiz</button>
+    <button class="nav-btn" onclick="showPage('wsPage')">📄 Worksheet</button>
+  </div>
+
+  <div id="main">
+    <div id="homePage" class="page active">
+      <h1 id="welcomeUser"></h1>
+      <div id="welcomeBox" class="glass">
+        <div>
+          <h2>Your learning companion</h2>
+          <p>Choose a subject → pick a topic → get mindmap / quiz / worksheet!</p>
+        </div>
+        <img src="https://cdn-icons-png.flaticon.com/512/2942/2942943.png" alt="school icon">
+      </div>
+    </div>
+
+    <div id="dashboard" class="page">
+      <h1>Dashboard</h1>
+      <h2>Announcements</h2>
+      <div class="announce">• Chemistry worksheet due Monday</div>
+      <div class="announce">• Biology test next Friday</div>
+      <div class="announce">• Math homework submission closes tonight</div>
+    </div>
+
+    <div id="subjectsPage" class="page">
+      <h1>Select a Subject</h1>
+      <div id="subjectsContainer"></div>
+    </div>
+
+    <div id="topicPage" class="page">
+      <h1 id="topicTitle"></h1>
+      <div id="topicButtons"></div>
+    </div>
+
+    <div id="mmPage" class="page">
+      <h1>Mind Map</h1>
+      <div class="output-box" id="mmOutput"></div>
+    </div>
+
+    <div id="quizPage" class="page">
+      <h1>Quiz</h1>
+      <div class="output-box" id="quizOutput"></div>
+    </div>
+
+    <div id="wsPage" class="page">
+      <h1>Worksheet</h1>
+      <div class="output-box" id="wsOutput"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.getElementById("loginBtn").addEventListener("click", () => {
+  let name = document.getElementById("username").value.trim();
+  let role = document.getElementById("role").value;
+  if (name === "") { alert("Please enter your name!"); return; }
+  localStorage.setItem("sterlaUser", name);
+  localStorage.setItem("sterlaRole", role);
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("appPage").style.display = "flex";
+  document.getElementById("welcomeUser").innerText = "Welcome, " + name + " 👋";
+});
+
+const subjectTopics = {
+  "English": ["Grammar", "Formal Letter", "Speech", "Prose"],
+  "Math": ["Algebra", "Linear Equations", "Mensuration"],
+  "Science": ["Reproduction in Animals", "Sound", "Electricity"],
+  "Social Science": ["1857 Revolt", "Resources", "Judiciary"],
+  "Hindi": ["Vyakaran", "Patra Lekhan"],
+  "Computer": ["HTML", "AI Basics"],
+  "Sanskrit": ["Shabd Roop", "Dhatu Roop"],
+  "French": ["Grammar", "Culture"]
+};
+
+/* FULL DATA BANKS */
+const quizBank = {
+  "Grammar":["Q1: Identify noun","Q2: Identify verb","Q3: Define adjective","Q4: Correct sentence","Q5: Fill in the blanks"],
+  "Formal Letter":["Q1: Purpose of formal letter","Q2: Parts of letter","Q3: Write opening","Q4: Write closing","Q5: Salutation rules"],
+  "Speech":["Q1: Define speech","Q2: Importance of speeches","Q3: How to start a speech","Q4: Endings","Q5: Time management tips"],
+  "Prose":["Q1: Author of a story","Q2: Main idea","Q3: Characters","Q4: Theme","Q5: Moral"],
+  "Algebra":["Q1: Solve x+5=10","Q2: Factorise x^2+5x+6","Q3: Evaluate 2x+3 for x=2","Q4: Expand (x+2)^2","Q5: Simplify 3x-7=2"],
+  "Linear Equations":["Q1: Solve 2x+3=7","Q2: 3x-4=5","Q3: 5x+2=12","Q4: Write general form","Q5: Substitution method"],
+  "Mensuration":["Q1: Area of square","Q2: Volume of cube","Q3: Area of circle","Q4: Perimeter of rectangle","Q5: Volume of cylinder"],
+  "Reproduction in Animals":["Q1: Which process involves fusion of gametes?","Q2: What is internal fertilisation?","Q3: Which animal reproduces by budding?","Q4: Define metamorphosis","Q5: Example of viviparous animal?"],
+  "Sound":["Q1: What is vibration?","Q2: Define frequency","Q3: What is amplitude","Q4: Define pitch","Q5: Unit of frequency"],
+  "Electricity":["Q1: Define current","Q2: Unit of current?","Q3: Define resistance","Q4: SI unit of resistance","Q5: What is potential difference?"],
+  "1857 Revolt":["Q1: Year of revolt","Q2: Causes of revolt","Q3: Leaders","Q4: Outcome","Q5: Significance"],
+  "Resources":["Q1: Define resources","Q2: Types","Q3: Renewable examples","Q4: Non-renewable examples","Q5: Conservation methods"],
+  "Judiciary":["Q1: Supreme Court role","Q2: High Court role","Q3: Types of courts","Q4: Judicial review","Q5: Appellate system"],
+  "Vyakaran":["Q1: Noun examples","Q2: Verb examples","Q3: Adjective examples","Q4: Sentence correction","Q5: Tenses"],
+  "Patra Lekhan":["Q1: Parts of letter","Q2: Format","Q3: Salutation","Q4: Body writing","Q5: Closing"],
+  "HTML":["Q1: Define HTML","Q2: Tags and elements","Q3: Headings tags","Q4: Paragraph tag","Q5: Anchor tag"],
+  "AI Basics":["Q1: Define AI","Q2: Applications","Q3: Machine learning","Q4: Robotics","Q5: Natural Language Processing"],
+  "Shabd Roop":["Q1: Define shabd roop","Q2: Examples","Q3: Gender forms","Q4: Singular/plural","Q5: Sentence usage"],
+  "Dhatu Roop":["Q1: Define dhatu roop","Q2: Examples","Q3: Conjugation","Q4: Tense forms","Q5: Usage"],
+  "French Grammar":["Q1: Definite articles","Q2: Indefinite articles","Q3: Conjugation rules","Q4: Gender rules","Q5: Basic sentences"],
+  "Culture":["Q1: French festivals","Q2: Cuisine","Q3: Geography","Q4: Traditions","Q5: Language tips"]
+};
+
+const wsBank = {
+  "Grammar":["Identify nouns","Identify verbs","Correct sentences","Fill in blanks","Write 5 adjectives"],
+  "Formal Letter":["Write formal letter for application","Identify parts","Compose opening","Compose closing","Salutation rules"],
+  "Speech":["Write a short speech","Identify main points","Practice opening","Practice closing","Time management tips"],
+  "Prose":["Summarize story","Identify characters","Theme analysis","Moral explanation","Important quotes"],
+  "Algebra":["Solve simple equations","Factorize expressions","Evaluate expressions","Expand brackets","Simplify expressions"],
+  "Linear Equations":["Solve equations","Graph linear eqs","Check solutions","Substitution method","Word problems"],
+  "Mensuration":["Calculate area & volume","Find perimeter","Draw diagrams","Word problems","Conversions"],
+  "Reproduction in Animals":["Explain fertilisation","Compare sexual/asexual","Label diagram","Describe budding","Explain metamorphosis"],
+  "Sound":["Explain sound propagation","Define amplitude & frequency","Draw wave diagram","Define pitch/loudness","SONAR usage"],
+  "Electricity":["Draw circuit","Explain heating effect","Define fuse & MCB","State Ohm's law","Explain overloading"],
+  "1857 Revolt":["Explain causes","Identify leaders","Outcome analysis","Major events","Significance"],
+  "Resources":["Define resources","Types of resources","Renewable examples","Non-renewable examples","Conservation ways"],
+  "Judiciary":["Supreme Court functions","High Court roles","Types of courts","Judicial review","Appeals process"],
+  "Vyakaran":["Identify nouns/verbs","Correct sentences","Use adjectives","Tense exercises","Sentence formation"],
+  "Patra Lekhan":["Compose letter","Format properly","Write salutation","Write body","Write closing"],
+  "HTML":["Write headings & paragraphs","Use links","Create lists","Tables basics","Forms basics"],
+  "AI Basics":["Explain AI","Machine Learning examples","Robotics examples","NLP examples","Applications"],
+  "Shabd Roop":["Define & give examples","Identify genders","Plural & singular","Sentence usage","Practice exercises"],
+  "Dhatu Roop":["Define & examples","Conjugate verbs","Tense exercises","Sentence formation","Practice exercises"],
+  "French Grammar":["Identify articles","Conjugate verbs","Gender exercises","Form sentences","Translate sentences"],
+  "Culture":["French festivals","Cuisine","Traditions","Geography","Language basics"]
+};
+
+let chosenTopic = "";
+
+function showPage(p){
+  document.querySelectorAll(".page").forEach(pg => pg.classList.remove("active"));
+  document.getElementById(p).classList.add("active");
+  if(p === "mmPage") loadMindmap();
+  if(p === "quizPage") loadQuiz();
+  if(p === "wsPage") loadWorksheet();
+}
+
+function loadSubjects(){
+  let box = document.getElementById("subjectsContainer");
+  box.innerHTML = "";
+  for(let sub in subjectTopics){
+    box.innerHTML += `<div class='subject-card' onclick="selectSubject('${sub}')">${sub}</div>`;
+  }
+}
+loadSubjects();
+
+function selectSubject(sub){
+  showPage("topicPage");
+  document.getElementById("topicTitle").innerText = sub + " Topics";
+  let t = subjectTopics[sub];
+  let btns = "";
+  t.forEach(tp=>{
+    btns += `<button class='topic-btn' onclick="setTopic('${tp}')">${tp}</button>`;
+  });
+  document.getElementById("topicButtons").innerHTML = btns;
+}
+
+function setTopic(tp){
+  chosenTopic = tp;
+  alert("Topic selected: " + tp);
+}
+
+function loadMindmap(){
+  if(!chosenTopic){
+    document.getElementById("mmOutput").innerHTML = "Select a topic first!";
+    return;
+  }
+  document.getElementById("mmOutput").innerHTML = 
+    `<h3>${chosenTopic}</h3>
+     <ul>
+       <li><strong>Definition / Overview</strong></li>
+       <li><strong>Key Concepts</strong></li>
+       <li><strong>Important Terms</strong></li>
+       <li><strong>Examples / Applications</strong></li>
+       <li><strong>Summary Points</strong></li>
+     </ul>`;
+}
+
+function loadQuiz(){
+  let q = quizBank[chosenTopic];
+  if(!q){ document.getElementById("quizOutput").innerHTML = "Quiz not available for this topic."; return; }
+  document.getElementById("quizOutput").innerHTML = q.map(s => `<p>${s}</p>`).join("");
+}
+
+function loadWorksheet(){
+  let w = wsBank[chosenTopic];
+  if(!w){ document.getElementById("wsOutput").innerHTML = "Worksheet not available for this topic."; return; }
+  document.getElementById("wsOutput").innerHTML = w.map(s => `<p>${s}</p>`).join("");
+}
+</script>
+
+</body>
+</html>
